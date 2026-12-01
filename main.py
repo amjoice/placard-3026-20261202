@@ -1,11 +1,13 @@
-"""Placard from 3026 — make.fun entry.
+"""Placard from 3026 — make.fun entry (revised).
 
-Writes one single-sentence museum wall card (year 3026, explaining a
-2026 household object) to $MAKEFUN_OUTPUT_DIR/entry.txt (the grader
-sets MAKEFUN_OUTPUT_DIR=/output). Stdlib only; deterministic.
+Emits a single-sentence museum wall card dated 3026 that explains a
+2026 household object. The card is written to entry.txt inside the
+directory named by MAKEFUN_OUTPUT_DIR (the grader uses /output).
+Standard library only; fully deterministic output.
 """
 
 import os
+from pathlib import Path
 
 PLACARD = (
     "This Roomba, c. 2026, was kept plugged into its dock so that once a day "
@@ -15,12 +17,11 @@ PLACARD = (
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(PLACARD)
-    os.chmod(path, 0o644)
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = out_dir / "entry.txt"
+    entry_path.write_text(PLACARD, encoding="utf-8")
+    entry_path.chmod(0o644)
 
 
 if __name__ == "__main__":
